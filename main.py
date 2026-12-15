@@ -1,53 +1,12 @@
 # Importing all the necessary modules
-from tkinter import *
-from tkinter import filedialog
-import pygame.mixer as mixer  # pip install pygame
-import os
-
-# Initializing the root window and pygame.mixer
-
-# Initializing the mixer
-mixer.init()
+from buttons import *
+from playlist import *
 
 # Creating the master GUI for python music player
 root = Tk()
 root.geometry("700x220")
 root.title("Sangeet")
 root.resizable(0, 0)
-
-
-# Play, Stop, Load and Pause & Resume functions
-def play_song(song_name: StringVar, songs_list: Listbox, status: StringVar):
-    song_name.set(songs_list.get(ACTIVE))
-
-    mixer.music.load(songs_list.get(ACTIVE))
-    mixer.music.play()
-
-    status.set("Song PLAYING")
-
-
-def stop_song(status: StringVar):
-    mixer.music.stop()
-    status.set("Song STOPPED")
-
-
-def load(listbox):
-    os.chdir(filedialog.askdirectory(title="Select Folder"))
-
-    tracks = os.listdir()
-
-    for track in tracks:
-        listbox.insert(END, track)
-
-
-def pause_song(status: StringVar):
-    mixer.music.pause()
-    status.set("Song PAUSED")
-
-
-def resume_song(status: StringVar):
-    mixer.music.unpause()
-    status.set("Song RESUMED")
 
 
 # All the frames
@@ -66,20 +25,15 @@ listbox_frame.place(x=400, y=0, height=200, width=300)
 
 # All StringVar variables
 current_song = StringVar(root, value="Not selected")
-
 song_status = StringVar(root, value="Not Available")
 
 
 # Playlist ListBox
 playlist = Listbox(listbox_frame, font=("Helvetica", 11), selectbackground="snow3")
-
 scroll_bar = Scrollbar(listbox_frame, orient=VERTICAL)
 scroll_bar.pack(side=RIGHT, fill=BOTH)
-
 playlist.config(yscrollcommand=scroll_bar.set)
-
 scroll_bar.config(command=playlist.yview)
-
 playlist.pack(fill=BOTH, padx=5, pady=5)
 
 
