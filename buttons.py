@@ -9,9 +9,18 @@ mixer.init()
 
 
 # Play, Stop, Load and Pause & Resume functions
-def play_song(song_name: StringVar, songs_list: Listbox, status: StringVar):
-    song_name.set(songs_list.get(ACTIVE))
-    mixer.music.load(songs_list.get(ACTIVE))
+def play_song(song_name, songs_list, status, tracks):
+    selection = songs_list.curselection()
+    if not selection:
+        status.set("No song selected")
+        return
+
+    index = selection[0]
+    if index >= len(tracks):
+        status.set("Track not found")
+        return
+    song_name.set(songs_list.get(index))
+    mixer.music.load(tracks[index])
     mixer.music.play()
     status.set("Song PLAYING")
 
