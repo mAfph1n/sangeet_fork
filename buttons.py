@@ -1,7 +1,6 @@
 import pygame.mixer as mixer
 from tkinter import *
-from tkinter import filedialog
-import os
+
 
 
 # Initializing the mixer
@@ -39,4 +38,26 @@ def resume_song(status: StringVar):
     mixer.music.unpause()
     status.set("Song RESUMED")
 
+# Находит и запускает трек по индексу + прокручивает список до трека
+def _play_by_index(index, song_name, songs_list, status, tracks):
+    songs_list.selection_clear(0, "end")
+    songs_list.selection_set(index)
+    songs_list.activate(index)
+    songs_list.see(index)              # прокрутить список к треку
+    play_song(song_name, songs_list, status, tracks)
 
+# Следующий трек по кругу
+def play_next(song_name, songs_list, status, tracks):
+    if not tracks:
+        return
+    selection = songs_list.curselection()
+    index = selection[0] if selection else -1
+    _play_by_index((index + 1) % len(tracks), song_name, songs_list, status, tracks)
+
+# Предыдущий трек по кругу
+def play_prev(song_name, songs_list, status, tracks):
+    if not tracks:
+        return
+    selection = songs_list.curselection()
+    index = selection[0] if selection else 0
+    _play_by_index((index - 1) % len(tracks), song_name, songs_list, status, tracks)

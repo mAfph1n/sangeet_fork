@@ -2,6 +2,7 @@ import os
 from tkinter import *
 from tkinter import filedialog
 import json
+from buttons import play_song
 
 
 # Папка по умолчанию — "music" рядом с проектом
@@ -57,6 +58,15 @@ def save_last_folder(folder: str) -> None:
     except OSError:
         pass
 
-
-
+# Запускает следующий трек по кругу
+def play_next(song_name, songs_list, status, tracks):
+    if not tracks:
+        return
+    selection = songs_list.curselection()
+    index = selection[0] if selection else -1
+    next_index = (index + 1) % len(tracks) 
+    songs_list.selection_clear(0, "end")
+    songs_list.selection_set(next_index)
+    songs_list.activate(next_index)
+    play_song(song_name, songs_list, status, tracks)
 
