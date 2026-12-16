@@ -5,7 +5,7 @@ import json
 from buttons import play_song
 
 
-# Папка по умолчанию — "music" рядом с проектом
+# Дефолтная папка
 DEFAULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "music")
 
 # Файл настроек для запоминания последней папки
@@ -64,7 +64,7 @@ def play_next(song_name, songs_list, status, tracks):
         return
     selection = songs_list.curselection()
     index = selection[0] if selection else -1
-    next_index = (index + 1) % len(tracks) 
+    next_index = (index + 1) % len(tracks)
     songs_list.selection_clear(0, "end")
     songs_list.selection_set(next_index)
     songs_list.activate(next_index)

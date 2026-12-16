@@ -15,8 +15,9 @@ root.configure(bg="#000000")
 current_song = StringVar(root, value="Not selected")
 song_status = StringVar(root, value="Not Available")
 
-# Список полных путей треков
+# Глобальные списки
 tracks = []
+original_tracks = []
 
 # --- song_frame: полоска сверху на всю ширину ---
 song_frame = LabelFrame(
@@ -68,9 +69,18 @@ def on_load():
     if not folder:
         return
     save_last_folder(folder)
-    global tracks
+    global tracks, original_tracks
     tracks = load_tracks(folder, playlist)
+    original_tracks = []          # сбросить сохранённый порядок
     song_status.set(f"Loaded {len(tracks)} tracks")
+
+
+def on_shuffle():
+    """Переключает Shuffle/Unshuffle."""
+    global tracks, original_tracks
+    tracks, original_tracks = toggle_shuffle(
+        playlist, song_status, tracks, original_tracks, shuffle_btn
+    )
 
 
 # --- Кнопки: width=6, сдвинуты влево на 2 px для симметрии ---
@@ -102,10 +112,14 @@ stop_btn = Button(button_frame, text="Stop", bg="snow3", font=btn_font, width=6,
                   command=lambda: stop_song(song_status))
 stop_btn.place(x=146, y=69)
 
-# Ряд 3: Load Directory — y=109, по центру
-load_btn = Button(button_frame, text="Load Directory", bg="snow3", font=btn_font, width=17,
+# 3 ряд
+shuffle_btn = Button(button_frame, text="Shuffle", bg="snow3", font=btn_font, width=8,
+                     command=on_shuffle)
+shuffle_btn.place(x=15, y=109)
+
+load_btn = Button(button_frame, text="Load Directory", bg="snow3", font=btn_font, width=12,
                   command=on_load)
-load_btn.place(x=35, y=109)
+load_btn.place(x=95, y=109)
 
 # --- Автозагрузка + запуск ---
 startup_load()
